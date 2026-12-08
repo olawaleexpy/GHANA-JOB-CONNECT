@@ -4,325 +4,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Find genuine jobs, internships and apprenticeships across all 16 regions of Ghana.">
-<title>GHANA JOB CONNECT | Find Your Opportunity</title>
-
+<title>GHANA JOB CONNECT</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f8f7;
-  color: #18352f;
-}
-
-header {
-  background: #103c32;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
-}
-
-.hero {
-  background: linear-gradient(135deg,#103c32,#167b60);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  font-size: 16px;
-  margin-bottom: 25px;
-  line-height: 1.6;
-}
-
-.search-box {
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-  max-width: 650px;
-  margin: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.search-box input,
-.search-box select {
-  flex: 1;
-  min-width: 150px;
-  padding: 13px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-button {
-  background: #e9a72c;
-  color: #18352f;
-  border: none;
-  border-radius: 6px;
-  padding: 13px 20px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.section {
-  padding: 50px 6%;
-  text-align: center;
-}
-
-.section h2 {
-  margin-bottom: 12px;
-  font-size: 27px;
-}
-
-.subtitle {
-  color: #66756f;
-  margin-bottom: 30px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 15px;
-}
-
-.category {
-  background: white;
-  padding: 25px 12px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px #0000000d;
-  font-weight: bold;
-}
-
-.category span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 18px;
-}
-
-.step {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-}
-
-.step h3 {
-  margin: 12px 0;
-}
-
-.callout {
-  background: #e2f1eb;
-  padding: 45px 20px;
-  text-align: center;
-}
-
-.callout h2 {
-  margin-bottom: 15px;
-}
-
-.callout p {
-  margin-bottom: 20px;
-}
-
-footer {
-  background: #103c32;
-  color: white;
-  padding: 30px 15px;
-  text-align: center;
-}
-
-footer p {
-  margin: 8px;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  nav {
-    width: 100%;
-  }
-
-  nav a {
-    margin: 0 8px 0 0;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f8f6;color:#173b32}
+header{background:#103c32;color:white;padding:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header a{color:white;text-decoration:none;margin:5px}
+.logo{font-weight:bold;font-size:19px}
+.hero{background:linear-gradient(135deg,#103c32,#167b60);color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero p{margin-bottom:22px;line-height:1.6}
+button{background:#e9a72c;color:#173b32;border:0;padding:13px 18px;border-radius:6px;font-weight:bold;cursor:pointer;margin:5px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
+.section{padding:35px 6%;text-align:center}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:25px}
+.category,.panel{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 9px #0001}
+.panel{max-width:480px;margin:25px auto;text-align:left}
+.panel h2{text-align:center;margin-bottom:15px}
+.hidden{display:none!important}
+footer{background:#103c32;color:white;text-align:center;padding:25px;margin-top:30px}
+.notice{padding:12px;margin:10px 0;background:#e2f1eb;border-radius:6px;white-space:pre-wrap}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🇬🇭 GHANA JOB CONNECT</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#jobs">Jobs</a>
-    <a href="#how">How it works</a>
-    <a href="#employers">Employers</a>
-  </nav>
+<div class="logo">🇬🇭 GHANA JOB CONNECT</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#jobs">Jobs</a>
+<a href="#account">My Account</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
-  <h1>Find Your Next Opportunity</h1>
-
-  <p>
-    Discover jobs, internships and apprenticeships
-    across all 16 regions of Ghana.
-  </p>
-
-  <div class="search-box">
-    <input
-      type="text"
-      id="keyword"
-      placeholder="Job title or skill"
-    >
-
-    <select id="region">
-      <option value="">All regions</option>
-      <option>Greater Accra</option>
-      <option>Ashanti</option>
-      <option>Western</option>
-      <option>Central</option>
-      <option>Eastern</option>
-      <option>Volta</option>
-      <option>Northern</option>
-      <option>Upper East</option>
-      <option>Upper West</option>
-      <option>Bono</option>
-      <option>Bono East</option>
-      <option>Ahafo</option>
-      <option>Western North</option>
-      <option>Oti</option>
-      <option>North East</option>
-      <option>Savannah</option>
-    </select>
-
-    <button onclick="searchJobs()">Search Jobs</button>
-  </div>
+<h1>Find Your Next Opportunity</h1>
+<p>Discover jobs, internships and apprenticeships across all 16 regions of Ghana.</p>
+<button onclick="showAccount('register')">Create Free Account</button>
+<button onclick="showAccount('login')">Login</button>
 </section>
 
 <section class="section" id="jobs">
-  <h2>Explore Job Categories</h2>
-  <p class="subtitle">
-    Opportunities for different skills and qualifications.
-  </p>
-
-  <div class="categories">
-    <div class="category"><span>💼</span>Administration</div>
-    <div class="category"><span>💻</span>Technology</div>
-    <div class="category"><span>🏨</span>Hospitality</div>
-    <div class="category"><span>🚚</span>Driving & Logistics</div>
-    <div class="category"><span>📊</span>Accounting</div>
-    <div class="category"><span>🌾</span>Agriculture</div>
-    <div class="category"><span>🏗️</span>Construction</div>
-    <div class="category"><span>📢</span>Sales & Marketing</div>
-  </div>
-
-  <p id="searchMessage" style="margin-top:25px;color:#167b60"></p>
+<h2>Explore Job Categories</h2>
+<div class="categories">
+<div class="category">💼 Administration</div>
+<div class="category">💻 Technology</div>
+<div class="category">🏨 Hospitality</div>
+<div class="category">🚚 Logistics</div>
+<div class="category">📊 Accounting</div>
+<div class="category">🌾 Agriculture</div>
+<div class="category">🏗️ Construction</div>
+<div class="category">📢 Marketing</div>
+</div>
 </section>
 
-<section class="section" id="how">
-  <h2>How It Works</h2>
-  <p class="subtitle">Getting started is simple.</p>
+<section class="section" id="account">
+<div id="registerPanel" class="panel hidden">
+<h2>Create Your Account</h2>
 
-  <div class="steps">
-    <div class="step">
-      <span>👤</span>
-      <h3>Create an Account</h3>
-      <p>Register as a job seeker for free.</p>
-    </div>
+<form id="registerForm">
+<label>Full name</label>
+<input id="fullName" required placeholder="Enter your full name">
 
-    <div class="step">
-      <span>🔎</span>
-      <h3>Find Opportunities</h3>
-      <p>Explore jobs that match your skills.</p>
-    </div>
+<label>Email address</label>
+<input id="regEmail" type="email" required placeholder="Enter your email">
 
-    <div class="step">
-      <span>📨</span>
-      <h3>Apply for Jobs</h3>
-      <p>Submit applications to employers.</p>
-    </div>
-  </div>
-</section>
+<label>Password</label>
+<input id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters">
 
-<section class="callout" id="employers">
-  <h2>Are You an Employer?</h2>
+<label>Account type</label>
+<select id="accountType" required>
+<option value="job_seeker">Job seeker - Free</option>
+<option value="employer">Employer</option>
+</select>
 
-  <p>
-    Connect with qualified job seekers
-    and find the right people for your business.
-  </p>
+<div id="employerFields" class="hidden">
+<label>Company name</label>
+<input id="companyName" placeholder="Business name">
 
-  <button onclick="alert('Employer registration will be available soon.')">
-    Register Your Business
-  </button>
+<label>Business phone</label>
+<input id="companyPhone" placeholder="Phone number">
+
+<label>Business location</label>
+<input id="companyLocation" placeholder="Town or region">
+</div>
+
+<button type="submit">Create Account</button>
+<button type="button" onclick="showAccount('login')">Already registered? Login</button>
+</form>
+<div id="registerMessage" class="notice hidden"></div>
+</div>
+
+<div id="loginPanel" class="panel hidden">
+<h2>Welcome Back</h2>
+<form id="loginForm">
+<label>Email address</label>
+<input id="loginEmail" type="email" required>
+<label>Password</label>
+<input id="loginPassword" type="password" required>
+<button type="submit">Login</button>
+<button type="button" onclick="showAccount('register')">Create Account</button>
+</form>
+<div id="loginMessage" class="notice hidden"></div>
+</div>
+
+<div id="dashboard" class="panel hidden">
+<h2>My Dashboard</h2>
+<p id="welcome"></p>
+<p id="accountInfo"></p>
+<div id="dashboardMessage" class="notice"></div>
+<button onclick="logout()">Logout</button>
+</div>
 </section>
 
 <footer>
-  <h3>GHANA JOB CONNECT</h3>
-  <p>Connecting People to Opportunities.</p>
-  <p>Serving all 16 regions of Ghana.</p>
-  <p>© 2026 GHANA JOB CONNECT</p>
+<h3>GHANA JOB CONNECT</h3>
+<p>Connecting People to Opportunities.</p>
+<p>Serving all 16 regions of Ghana.</p>
+<p>© 2026 GHANA JOB CONNECT</p>
 </footer>
 
 <script>
-function searchJobs() {
-  const keyword =
-    document.getElementById("keyword").value.trim();
+const SUPABASE_URL = "https://derzftpdrbibnvhlbvia.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qhQBwNVnfosY1ndKL-EGFw_qD0VTSIo";
 
-  const region =
-    document.getElementById("region").value;
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  const message =
-    document.getElementById("searchMessage");
+function showAccount(type) {
+  document.getElementById("registerPanel").classList.add("hidden");
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
 
-  if (!keyword && !region) {
-    message.textContent =
-      "Enter a job title or select a region to search.";
+  document.getElementById(
+    type === "register" ? "registerPanel" : "loginPanel"
+  ).classList.remove("hidden");
+
+  document.getElementById("account").scrollIntoView();
+}
+
+document.getElementById("accountType").addEventListener("change", function(){
+  document.getElementById("employerFields").classList.toggle(
+    "hidden", this.value !== "employer"
+  );
+});
+
+document.getElementById("registerForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const message = document.getElementById("registerMessage");
+  message.classList.remove("hidden");
+  message.textContent = "Creating your account...";
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const type = document.getElementById("accountType").value;
+
+  const company = document.getElementById("companyName").value.trim();
+  const phone = document.getElementById("companyPhone").value.trim();
+  const location = document.getElementById("companyLocation").value.trim();
+
+  if(type === "employer" && !company){
+    message.textContent = "Please enter your company name.";
     return;
   }
 
-  message.textContent =
-    "Job search will become available when our job database is connected.";
-}
-</script>
+  const {data,error} = await db.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{
+        full_name:fullName,
+        account_type:type,
+        company_name:company,
+        company_phone:phone,
+        company_location:location
+      }
+    }
+  });
 
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  if(data.session){
+    await createProfile(data.user);
+    message.textContent = "Account created successfully!";
+  } else {
+    message.textContent =
+      "Registration submitted! Check your email for a confirmation link. After confirming, return here and log in.";
+  }
+});
+
+async function createProfile(user){
+  const meta = user.user_metadata || {};
+  const type = meta.account_type || "job_seeker";
+
+  const {error} = await db.from("profiles").upsert({
+    id:user.id,
+    full_name:meta.full_name || user.email,
+    email:user.email,
+    account_type:type
+  },{onConflict:"id"});
+
+  if(error) throw error;
+
+  if(type === "employer"){
+    const {error:employerError} = await db.from("employers").upsert({
+      id:user.id,
+      company_name:meta.company_name || "",
+      phone:meta.company_phone || "",
+      location:meta.company_location || ""
+    },{onConflict:"id"});
+
+    if(employerError) throw employerError;
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const message = document.getElementById("loginMessage");
+  message.classList.remove("hidden");
+  message.textContent = "Logging in...";
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  try {
+    await createProfile(data.user);
+    await loadDashboard(data.user);
+  } catch(err) {
+    message.textContent = "Login succeeded, but profile setup needs attention: " + err.message;
+  }
+});
+
+async function loadDashboard(user){
+  document.getElementById("registerPanel").classList.add("hidden");
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  const {data,error} = await db.from("profiles")
+    .select("full_name,account_type,created_at")
+    .eq("id",user.id)
+    .single();
+
+  if(error){
+    document.getElementById("dashboardMessage").textContent =
+      "Could not load profile: " + error.message;
+    return;
+  }
+
+  document.getElementById("welcome").textContent =
+    "Welcome, " + data.full_name;
+
+  document.getElementById("accountInfo").textContent =
+    "Account type: " + data.account_type.replace("_"," ");
+
+  document.getElementById("dashboardMessage").textContent =
+    "Account created: " + new Date(data.created_at).toLocaleDateString();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  document.getElementById("dashboard").classList.add("hidden");
+  showAccount("login");
+}
+
+async function checkSession(){
+  const {data} = await db.auth.getSession();
+  if(data.session){
+    try{
+      await createProfile(data.session.user);
+      await loadDashboard(data.session.user);
+    }catch(error){
+      console.error(error);
+    }
+  }
+}
+
+checkSession();
+</script>
 </body>
 </html>
